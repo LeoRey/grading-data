@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  excel-to-db:
+    build: .
+    container_name: excel-to-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: admin123
+      SPRING_APPLICATION_NAME: excel_to_db
+      SERVER_PORT: 8085
+      EXCEL_READER_URL: http://excel-file-reader:8082/excel/read
+    ports:
+      - "8085:8085"
+    depends_on:
+      - db
+      - excel-file-reader
+    restart: unless-stopped
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    external: true
